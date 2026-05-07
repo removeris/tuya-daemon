@@ -1,22 +1,28 @@
 # src makefile
-
-CFLAGS := -Wall -Wextra
-
 BUILD_DIR := ../build
+EXT_INC_DIRS := /include /interface /utils /middleware $(wildcard /libraries/*/source/include) /libraries-mbedtls-include-mbedtls /libraries/coreHTTP/source/dependency/3rdparty/http_parser
+EXT_DIR := ../../tuya-iot-core-sdk
+EXT_LIB_DIR := $(EXT_DIR)/build/lib
+
+INC_DIRS := $(foreach DIR, $(EXT_INC_DIRS), $(EXT_DIR)$(DIR)) ../include/
 
 SRC := $(wildcard *.c)
 OBJ := $(patsubst %.c, $(BUILD_DIR)/%.o, $(SRC))
 TARGET := $(BUILD_DIR)/tuya-daemon
+
+CFLAGS := -Wall -Wextra $(foreach DIR, $(INC_DIRS), -I$(DIR))
+LDLIBS := -llink_core -lmiddleware_implementation -lplatform_port -lutils_modules
+LDFLAGS := -L$(EXT_LIB_DIR) -Wl,-rpath=$(EXT_LIB_DIR)
 
 .PHONY: all clean
 
 all: $(TARGET)
 
 $(TARGET): $(OBJ)
-	$(CC) $^ -o $@
+	$(CC) $(LDFLAGS) $^ $(LDLIBS) -o $@
 
 $(BUILD_DIR)/%.o: %.c
-	mkdir $(BUILD_DIR)
+	mkdir -p $(BUILD_DIR)
 	$(CC) -c $(CFLAGS) $< -o $@
 
 clean:

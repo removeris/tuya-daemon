@@ -3,53 +3,36 @@
 
 int main(int argc, char** argv) {
 
-    printf("Hello, This is Tuya Daemon speaking!.\n");
-
-    payload_t payload;
-
-    if (get_sysinfo(&payload) == FAILED) {
+    struct system_info info;
+    if (get_sysinfo(&info) == FAILED) {
         return FAILED;
     }
 
-    printf("Total RAM: %uB\nFree RAM: %uB\nSys uptime%ds\n",
-            payload.total_ram,
-            payload.free_ram,
-            payload.sys_uptime);
+    printf("System info:\n\nTotal RAM: %uB\nFree RAM: %uB\nSys uptime: %ds\n",
+            info.total_ram,
+            info.free_ram,
+            info.sys_uptime);
 
-    /*
-    struct ifaddrs* net_interfaces;
+    net_if_t net_ifs[NET_IF_MAX_COUNT];
+    memset(net_ifs, 0, sizeof(net_if_t) * NET_IF_MAX_COUNT);
+    
+    int if_count = get_net_if_info(net_ifs);
 
-    getifaddrs(&net_interfaces);
-    struct ifaddrs* ifa = net_interfaces;
-
-    while (ifa->ifa_next != NULL) {
-        if (strcmp(ifa->ifa_name, "lo") == 0) {
-            ifa = ifa->ifa_next;
-            continue;
-        }
-        printf("Name: %s\n",
-                ifa->ifa_name);
-
-        struct sockaddr_in* skdrin = (struct sockaddr_in*)ifa->ifa_addr;
-
-        struct rtnl_link_stats* stat = (struct rtnl_link_stats*) ifa->ifa_data;
-
-        uint16_t theport = skdrin->sin_port;
-        uint32_t theaddr = skdrin->sin_addr.s_addr;
-
-        char* ip = inet_ntoa(skdrin->sin_addr);
-
-        printf("ADDRESS: %s PORT: %d\n", ip, theport);
-        if (stat != NULL) {
-            printf("RX BYTES: %luB TX BYTES: %luB\n", stat->rx_bytes, stat->tx_bytes);
-        }
-
-        printf("\n\n");
-
-        ifa = ifa->ifa_next;
+    printf("\nNetwork interfaces:\n\n");
+    for (int i = 0; i < if_count; i++) {
+        net_if_t *cur = &net_ifs[i];
+        printf("Name: %s\nIP: %s\nNetmask: %s\nRX: %u TX: %u\n\n",
+                cur->name,
+                cur->ipv4_ip,
+                cur->ipv4_netmask,
+                cur->rx_data_amount,
+                cur->tx_data_amount);
     }
 
-    freeifaddrs(net_interfaces);
+    int cpu_usage;
+    get_cpu_info(&cpu_usage);
+
+    /*
 
 
     FILE* fptr = fopen("/proc/uptime", "r");

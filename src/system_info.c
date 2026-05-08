@@ -1,55 +1,75 @@
 #include "system_info.h"
 
-int get_sysinfo(payload_t* payload) {
+int get_sysinfo(system_info_t *system_info) {
     struct sysinfo info;
     if (sysinfo(&info) == FAILED) {
         return FAILED;
     }
 
-    payload->total_ram = info.totalram;
-    payload->free_ram = info.freeram;
-    payload->sys_uptime = info.uptime;
+    system_info->total_ram = info.totalram;
+    system_info->free_ram = info.freeram;
+    system_info->sys_uptime = info.uptime;
     
     return 0;
 }
 
-int get_net_if_info(payload_t *payload) {
+int get_net_if_info(net_if_t *net_ifs) {
     struct ifaddrs *if_head;
     if (getifaddrs(&if_head) == FAILED) {
         return FAILED;
     }
 
     struct ifaddrs *tmp = if_head;
-
-    int if_count = 0;
+    int if_count = -1;
     while (tmp != NULL) {
         // Skip Loopback
-        if (strcmp(tmp->ifa_name, "lo")) {
+        if (strcmp(tmp->ifa_name, "lo") == 0) {
             tmp = tmp->ifa_next;
             continue;
         }
-        
-        struct rntl_link_stats* data_stats;
+        if_count++;
+        struct rtnl_link_stats *data_stats = NULL;
+        struct sockaddr_in *tmp_adr = NULL;
+        struct sockaddr_in *tmp_nmask = NULL;
         int family;
-        net_if_t *curr = &payload->net_ifs[if_count];
+        net_if_t *curr = &net_ifs[if_count];
         
-
         family = tmp->ifa_addr->sa_family;
+        if (family != AF_INET && family != AF_PACKET) {
+            tmp = tmp->ifa_next;
+            continue;
+        }
+        curr->family = family;
 
-        data_stats = (struct rntl_link_stats*) tmp->ifa_data;
+        for (int i = 0; i < if_count; i++) {
+            if (strcmp(tmp->ifa_name, net_ifs[i].name) == 0 &&
+                family != net_ifs[i].family) {
+                curr = &net_ifs[i];
+                if_count--;
+                break;
+            } 
+        }
 
-        strncpy(curr->name, tmp->ifa_name, NET_IF_NAME_LENGTH);
+        tmp_adr = (struct sockaddr_in*)tmp->ifa_addr;
+        tmp_nmask = (struct sockaddr_in*)tmp->ifa_netmask;
         
-        char test[IPV4_MAX_LENGTH];
-
+        strncpy(curr->name, tmp->ifa_name, IF_NAMESIZE);
         
+        inet_ntop(family, &tmp_adr->sin_addr, curr->ipv4_ip, INET_ADDRSTRLEN);
+        inet_ntop(family, &tmp_nmask->sin_addr, curr->ipv4_netmask, INET_ADDRSTRLEN);
+        
+        if (family == AF_PACKET) {
+            data_stats = (struct rtnl_link_stats*) tmp->ifa_data;
+            curr->rx_data_amount = data_stats->rx_bytes;
+            curr->tx_data_amount = data_stats->tx_bytes;
+        }
 
         tmp = tmp->ifa_next;
     }
 
     freeifaddrs(if_head);
 
-    return 0;
+    return if_count;
 }
 
 int get_cpu_info(payload_t *payload) {

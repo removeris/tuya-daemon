@@ -10,9 +10,9 @@ SRC := $(wildcard *.c)
 OBJ := $(patsubst %.c, $(BUILD_DIR)/%.o, $(SRC))
 TARGET := $(BUILD_DIR)/tuya-daemon
 
-CFLAGS := -Wall -Wextra $(foreach DIR, $(INC_DIRS), -I$(DIR))
+CFLAGS := -Wall -Wextra -g $(foreach DIR, $(INC_DIRS), -I$(DIR))
 LDLIBS := -llink_core -lmiddleware_implementation -lplatform_port -lutils_modules
-LDFLAGS := -L$(EXT_LIB_DIR) -Wl,-rpath=$(EXT_LIB_DIR)
+LDFLAGS := -g -L$(EXT_LIB_DIR) -Wl,-rpath=$(EXT_LIB_DIR)
 
 .PHONY: all clean
 

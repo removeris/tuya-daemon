@@ -29,8 +29,14 @@ int main(int argc, char** argv) {
                 cur->tx_data_amount);
     }
 
-    int cpu_usage;
+    float cpu_usage;
     get_cpu_info(&cpu_usage);
+
+    printf("CPU usage:\n");
+    printf("%.2f%%\n", cpu_usage);
+
+
+    
 
     /*
 

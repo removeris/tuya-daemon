@@ -40,8 +40,21 @@ typedef struct payload {
     net_if_t    net_ifs[NET_IF_MAX_COUNT];
 } payload_t;
 
+typedef struct cpu_stat {
+    uint64_t user,
+             nice,
+             system,
+             idle,
+             iowait,
+             irq,
+             softirq,
+             steal;
+} cpu_stat_t;
+
 int get_sysinfo(system_info_t *system_info);
 int get_net_if_info(net_if_t *net_ifs);
-int get_cpu_info(int *cpu_usage);
+int get_cpu_info(float *cpu_usage);
+int read_proc_stat(cpu_stat_t *st);
+int get_total_cpu_time(cpu_stat_t st);
 
 #endif

@@ -72,6 +72,41 @@ int get_net_if_info(net_if_t *net_ifs) {
     return if_count;
 }
 
-int get_cpu_info(payload_t *payload) {
+int get_cpu_info(float *cpu_usage) {
+    cpu_stat_t st1, st2;
+
+    read_proc_stat(&st1);
+    sleep(1);
+    read_proc_stat(&st2);
+
+    uint64_t idle_dt = st2.idle - st1.idle;
+    uint64_t total_dt = get_total_cpu_time(st2) - get_total_cpu_time(st1);
+
+    *cpu_usage = (1.0f - (float) idle_dt / total_dt) * 100.f;
+
     return 0;
+}
+
+int read_proc_stat(cpu_stat_t *st) {
+    FILE* fptr;
+
+    fptr = fopen("/proc/stat", "r");
+
+    fscanf(fptr, "cpu %lu %lu %lu %lu %lu %lu %lu %lu",
+                &st->user,
+                &st->nice,
+                &st->system,
+                &st->idle,
+                &st->iowait,
+                &st->irq,
+                &st->softirq,
+                &st->steal);
+
+    fclose(fptr);
+
+    return 0;
+}
+
+int get_total_cpu_time(cpu_stat_t st) {
+    return st.user + st.nice + st.system + st.irq + st.softirq + st.steal + st.idle;
 }

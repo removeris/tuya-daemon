@@ -1,7 +1,11 @@
 #include <stdio.h>
 #include "system_info.h"
+#include "dev_data.h"
+#include "tuya_connect.h"
 
 int main(int argc, char** argv) {
+
+    tuya_mqtt_context_t client;
 
     struct system_info info;
     if (get_sysinfo(&info) == FAILED) {
@@ -21,7 +25,7 @@ int main(int argc, char** argv) {
     printf("\nNetwork interfaces:\n\n");
     for (int i = 0; i < if_count; i++) {
         net_if_t *cur = &net_ifs[i];
-        printf("Name: %s\nIP: %s\nNetmask: %s\nRX: %u TX: %u\n\n",
+        printf("Name: %s\nIP: %s\nNetmask: %s\nRX: %uB TX: %uB\n\n",
                 cur->name,
                 cur->ipv4_ip,
                 cur->ipv4_netmask,
@@ -34,34 +38,6 @@ int main(int argc, char** argv) {
 
     printf("CPU usage:\n");
     printf("%.2f%%\n", cpu_usage);
-
-
-    
-
-    /*
-
-
-    FILE* fptr = fopen("/proc/uptime", "r");
-
-    float proc_uptime, proc_idle;
-
-    fscanf(fptr, "%f %f", &proc_uptime, &proc_idle);
-    fclose(fptr);
-    
-    sleep(1);
-
-    fptr = fopen("/proc/uptime", "r");
-    float proc_uptime2, proc_idle2;
-
-    fscanf(fptr, "%f %f", &proc_uptime2, &proc_idle2);
-    fclose(fptr);
-
-    float one, two;
-    one = proc_uptime2 - proc_uptime;
-    two = proc_idle2 - proc_idle;
-
-    printf("CPU usage: %f %f\n", one, two);
-    */
 
     return 0;
 }

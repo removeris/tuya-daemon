@@ -26,16 +26,16 @@ char *make_payload(system_info_t inf, const net_if_t *net_ifs, float cpu_usage, 
         strncat(net_str, entry, sizeof(net_str) - strlen(net_str) - 1);
     }
 
-    char *buf = malloc(512);
+    char *buf = malloc(sizeof(char) * BUF_SIZE);
     if (buf == NULL) return NULL;
 
     int offset = 0;
-    offset += snprintf(buf + offset, 512 - offset, "{\"actionCode\":\"send_data\",\"outputParams\":{");
-    offset += snprintf(buf + offset, 512 - offset, "\"total_ram\":%u,", inf.total_ram);
-    offset += snprintf(buf + offset, 512 - offset, "\"free_ram\":%u,", inf.free_ram);
-    offset += snprintf(buf + offset, 512 - offset, "\"sys_uptime\":%d,", inf.sys_uptime);
-    offset += snprintf(buf + offset, 512 - offset, "\"network_if\":\"%s\",", net_str);
-    snprintf(buf + offset, 512 - offset, "\"cpu_usage\":%.2f}}", cpu_usage);
+    offset += snprintf(buf + offset, BUF_SIZE - offset, "{\"actionCode\":\"send_data\",\"outputParams\":{");
+    offset += snprintf(buf + offset, BUF_SIZE - offset, "\"total_ram\":%u,", inf.total_ram);
+    offset += snprintf(buf + offset, BUF_SIZE - offset, "\"free_ram\":%u,", inf.free_ram);
+    offset += snprintf(buf + offset, BUF_SIZE - offset, "\"sys_uptime\":%d,", inf.sys_uptime);
+    offset += snprintf(buf + offset, BUF_SIZE - offset, "\"network_if\":\"%s\",", net_str);
+    snprintf(buf + offset, BUF_SIZE - offset, "\"cpu_usage\":%.2f}}", cpu_usage);
 
     return buf;
 }

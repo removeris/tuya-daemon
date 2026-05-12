@@ -12,5 +12,8 @@ src: ext
 ext:
 	cmake -S $(EXT_DIR) -B $(EXT_DIR)/build
 
+check:
+	$(MAKE) -C src check
+
 clean:
 	$(MAKE) -C src clean

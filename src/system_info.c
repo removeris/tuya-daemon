@@ -14,6 +14,7 @@ int get_sysinfo(system_info_t *system_info) {
 }
 
 int get_net_if_info(net_if_t *net_ifs) {
+    memset(net_ifs, 0, sizeof(net_if_t) * NET_IF_MAX_COUNT);
     struct ifaddrs *if_head;
     if (getifaddrs(&if_head) == FAILED) {
         return FAILED;
@@ -28,7 +29,7 @@ int get_net_if_info(net_if_t *net_ifs) {
             continue;
         }
         if_count++;
-        struct rtnl_link_stats *data_stats = NULL;
+        const struct rtnl_link_stats *data_stats = NULL;
         struct sockaddr_in *tmp_adr = NULL;
         struct sockaddr_in *tmp_nmask = NULL;
         int family;

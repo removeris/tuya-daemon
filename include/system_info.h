@@ -24,22 +24,15 @@ typedef struct net_if {
     char      ipv4_ip[INET_ADDRSTRLEN];
     char      ipv4_netmask[INET_ADDRSTRLEN];
     int       family;
-    u_int32_t tx_data_amount;
-    u_int32_t rx_data_amount;
+    uint32_t tx_data_amount;
+    uint32_t rx_data_amount;
 } net_if_t;
 
 typedef struct system_info {
-    u_int32_t total_ram;
-    u_int32_t free_ram;
-    int32_t   sys_uptime;
+    uint32_t   total_ram;
+    uint32_t   free_ram;
+    int32_t    sys_uptime;
 } system_info_t;
-
-typedef struct payload {
-    u_int32_t   total_ram;
-    u_int32_t   free_ram;
-    int32_t     sys_uptime;
-    net_if_t    net_ifs[NET_IF_MAX_COUNT];
-} payload_t;
 
 typedef struct cpu_stat {
     uint64_t user,

@@ -1,11 +1,26 @@
 #include <stdio.h>
+#include <assert.h>
+
 #include "system_info.h"
-#include "dev_data.h"
 #include "tuya_connect.h"
 
 int main(int argc, char** argv) {
 
+    int ret = 0;
     tuya_mqtt_context_t client;
+
+    ret = tuya_ctx_init(&client);
+    assert(ret == 0);
+
+    ret = tuya_mqtt_connect(&client);
+    assert(ret == 0);
+
+    while (true) {
+        tuya_mqtt_loop(&client);
+    }
+
+
+
 
     struct system_info info;
     if (get_sysinfo(&info) == FAILED) {

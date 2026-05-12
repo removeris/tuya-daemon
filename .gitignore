@@ -1,4 +1,4 @@
 .vscode/
 
 build/
-dev_data.h
+dev_data.*

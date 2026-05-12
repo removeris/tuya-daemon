@@ -13,7 +13,4 @@
 
 void daemonize();
 
-void log_init();
-void log_close();
-
 #endif

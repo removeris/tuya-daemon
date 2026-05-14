@@ -6,6 +6,10 @@
 #include "system_info.h"
 #include "tuya_connect.h"
 #include "logs.h"
+#include <time.h>
+
+#define TIMER_INTERVAL (15 * 100)
+
 
 int main(int argc, char **argv) {
 
@@ -28,8 +32,16 @@ int main(int argc, char **argv) {
     ret = tuya_mqtt_connect(&client);
     assert(ret == 0);
 
+    clock_t target_time = clock() + TIMER_INTERVAL;
+
     while (true) {
+        clock_t time_now = clock();
         tuya_mqtt_loop(&client);
+    
+        if(time_now >= target_time) {
+            send_data_to_cloud(&client, args.device_id);
+            target_time = clock() + TIMER_INTERVAL;
+        }
     }
 
     logs_close();

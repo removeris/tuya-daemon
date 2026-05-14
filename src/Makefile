@@ -25,11 +25,13 @@ LDFLAGS := -g -L$(EXT_LIB_DIR) -Wl,-rpath=$(EXT_LIB_DIR)
 all: $(TARGET)
 
 $(TARGET): $(OBJ)
-	$(CC) $(LDFLAGS) $^ $(LDLIBS) -o $@
+	@echo "Linking $(TARGET)"
+	@$(CC) $(LDFLAGS) $^ $(LDLIBS) -o $@
 
 $(BUILD_DIR)/%.o: %.c
-	mkdir -p $(BUILD_DIR)
-	$(CC) -c $(CFLAGS) $< -o $@
+	@mkdir -p $(BUILD_DIR)
+	@$(CC) -c $(CFLAGS) $< -o $@
+	@echo "Compiling $<"
 
 check: $(SRC)
 	$(CPPCHK) $(CPPCHK_FLAGS) $^ 

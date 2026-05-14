@@ -24,14 +24,14 @@ typedef struct net_if {
     char      ipv4_ip[INET_ADDRSTRLEN];
     char      ipv4_netmask[INET_ADDRSTRLEN];
     int       family;
-    uint32_t tx_data_amount;
-    uint32_t rx_data_amount;
+    uint32_t  tx_data_amount;
+    uint32_t  rx_data_amount;
 } net_if_t;
 
 typedef struct system_info {
-    uint32_t   total_ram;
-    uint32_t   free_ram;
-    int32_t    sys_uptime;
+    uint64_t   total_ram;
+    uint64_t   free_ram;
+    uint32_t   sys_uptime;
 } system_info_t;
 
 typedef struct cpu_stat {

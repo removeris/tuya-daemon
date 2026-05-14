@@ -22,10 +22,10 @@ char *make_payload(system_info_t inf, const net_if_t *net_ifs, float cpu_usage, 
 
     offset += snprintf(buf + offset, BUF_SIZE - offset, "{\"total_ram\":{\"value\": %lu},", inf.total_ram);
     offset += snprintf(buf + offset, BUF_SIZE - offset, "\"free_ram\":{\"value\": %lu},",   inf.free_ram);
-    offset += snprintf(buf + offset, BUF_SIZE - offset, "\"sys_uptime\":{\"value\": %d},",  inf.sys_uptime);
+    offset += snprintf(buf + offset, BUF_SIZE - offset, "\"sys_uptime\":{\"value\": %u},",  inf.sys_uptime);
     offset += snprintf(buf + offset, BUF_SIZE - offset, "\"cpu_usage\":{\"value\":%.2f},",  cpu_usage);
     offset += snprintf(buf + offset, BUF_SIZE - offset, "\"network_interfaces\":[%s]",      net_str);
-    offset += snprintf(buf + offset, BUF_SIZE - offset, "}");
+    snprintf(buf + offset, BUF_SIZE - offset, "}");
 
     return buf;
 }

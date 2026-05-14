@@ -1,23 +1,27 @@
 #include "daemonize.h"
 
 void daemonize(void) {
-    pid_t pid;
 
-    pid = fork();
-    if (pid < 0) exit(EXIT_FAILURE);
-    if (pid > 0) exit(EXIT_SUCCESS);
+    switch (fork()) {
+        case -1: return EXIT_FAILURE;
+        case  0: break;
+        default: _exit(EXIT_SUCCESS);
+    }
 
-    if (setsid() < 0) exit(EXIT_FAILURE);
+    if (setsid() == -1) {
+        return -1;
+    }
 
-    // Ignore SIGHUP
-    signal(SIGHUP, SIG_IGN);
-
-    pid = fork();
-    if (pid < 0) exit(EXIT_FAILURE);
-    if (pid > 0) exit(EXIT_SUCCESS);
-
+    switch (fork()) {
+        case -1: return EXIT_FAILURE;
+        case  0: break;
+        default: _exit(EXIT_SUCCESS);
+    }
+    
     umask(0);
     chdir("/");
+
+    signal(SIGHUP, SIG_IGN);
 
     int max_fd = sysconf(_SC_OPEN_MAX);
     for (int fd = 0; fd < max_fd; fd++) {

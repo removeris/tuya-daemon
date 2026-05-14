@@ -20,7 +20,7 @@ CFLAGS := -Wall -Wextra -g $(foreach DIR, $(INC_DIRS), -I$(DIR)) -Wno-unused-par
 LDLIBS := -llink_core -lmiddleware_implementation -lplatform_port -lutils_modules
 LDFLAGS := -g -L$(EXT_LIB_DIR) -Wl,-rpath=$(EXT_LIB_DIR)
 
-.PHONY: all clean
+.PHONY: all clean check
 
 all: $(TARGET)
 

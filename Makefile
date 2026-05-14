@@ -2,7 +2,7 @@
 
 EXT_DIR := ../tuya-iot-core-sdk
 
-.PHONY: all src clean
+.PHONY: all src clean check
 
 all: src
 

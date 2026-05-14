@@ -3,7 +3,7 @@
 #include <argp.h>
 #include <string.h>
 
-static char doc[]      = "Tuya daemon program";
+static char doc[] = "Tuya daemon program";
 
 static struct argp_option options[] = {
     { "device-id",     'd', "DEVICE_ID",     0, "Tuya device ID",                       0 },

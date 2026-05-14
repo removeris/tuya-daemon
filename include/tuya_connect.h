@@ -1,8 +1,8 @@
 #ifndef TUYA_CONNECT_H
 #define TUYA_CONNECT_H
 
-#define SEND_DATA_TO_CLOUD "103"
-#define SAVE_DATA_TO_DEVICE "102"
+#define SEND_DATA_TO_CLOUD  "\"actionCode\":\"103\""
+#define SAVE_DATA_TO_DEVICE "\"actionCode\":\"102\""
 
 #include "tuyalink_core.h"
 #include "args.h"

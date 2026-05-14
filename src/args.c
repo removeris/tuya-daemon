@@ -6,10 +6,10 @@
 static char doc[]      = "Tuya daemon program";
 
 static struct argp_option options[] = {
-    { "device-id",     'd', "DEVICE_ID",     0, "Tuya device ID",     0 },
-    { "device-secret", 's', "DEVICE_SECRET", 0, "Tuya device secret", 0 },
-    { "product-id",    'p', "PRODUCT_ID",    0, "Tuya product ID",    0 },
-    { "daemon",        'D', NULL,            0, "Run as daemon",      0 },
+    { "device-id",     'd', "DEVICE_ID",     0, "Tuya device ID",                       0 },
+    { "device-secret", 's', "DEVICE_SECRET", 0, "Tuya device secret",                   0 },
+    { "product-id",    'p', "PRODUCT_ID",    0, "Tuya product ID",                      0 },
+    { "daemon",        'D', NULL,            0, "Flag to run as daemon (Optional)",     0 },
     { 0 }
 };
 

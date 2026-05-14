@@ -28,5 +28,6 @@ Program messages are to be logged using Syslog
 
 ```sh
 make
-./tuya-daemon <device_id> <device_secret> <product_id> (OPTIONAL)<daemon>
+cd build
+./tuya-daemon --help # for usage
 ```

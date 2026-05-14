@@ -37,5 +37,7 @@ check: $(SRC)
 	$(CPPCHK) $(CPPCHK_FLAGS) $^ 
 
 clean:
-	$(RM) $(OBJ) $(TARGET)
-	rmdir $(BUILD_DIR)
+	@echo "Removing .o files and binary"
+	@$(RM) $(OBJ) $(TARGET)
+	@echo "Deleting build dir"
+	@rmdir $(BUILD_DIR)

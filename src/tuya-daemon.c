@@ -7,10 +7,15 @@
 #include "system_info.h"
 #include "tuya_connect.h"
 #include "logs.h"
+#include "signal_hander.h"
 
 #define TIMER_INTERVAL (15 * 100)
 
+void register_signals();
+
 int main(int argc, char **argv) {
+    
+    register_signals();
 
     args_t args = { 0 };
     parse_arguments(argc, argv, &args);
@@ -20,6 +25,7 @@ int main(int argc, char **argv) {
     }
 
     logs_init(args.is_daemon);
+
     
 
     int ret = 0;
@@ -33,7 +39,7 @@ int main(int argc, char **argv) {
 
     clock_t target_time = clock() + TIMER_INTERVAL;
 
-    while (true) {
+    while (sig_status) {
         clock_t time_now = clock();
         tuya_mqtt_loop(&client);
     
@@ -43,7 +49,17 @@ int main(int argc, char **argv) {
         }
     }
 
+    syslog(LOG_INFO, "Tuya daemon closing");
+    
+    tuya_mqtt_deinit(&client);
+
     logs_close();
 
     return 0;
+}
+
+void register_signals() {
+    signal(SIGINT,  sig_handler);
+    signal(SIGSTOP, sig_handler);
+    signal(SIGTERM, sig_handler);
 }

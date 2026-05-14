@@ -1,19 +1,8 @@
 #ifndef SYSTEM_INFO_H
 #define SYSTEM_INFO_H
 
-#include <sys/sysinfo.h>
-#include <sys/types.h>
-
-#include <stddef.h>
-#include <string.h>
-#include <stdio.h>
-#include <unistd.h>
-
-#include <linux/if_link.h>
-#include <ifaddrs.h>
-#include <arpa/inet.h>
-#include <netinet/in.h>
 #include <net/if.h>
+#include <netinet/in.h>
 
 #define FAILED -1
 

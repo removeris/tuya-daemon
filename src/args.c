@@ -1,5 +1,8 @@
 #include "args.h"
 
+#include <argp.h>
+#include <string.h>
+
 static char doc[]      = "Tuya daemon program";
 
 static struct argp_option options[] = {

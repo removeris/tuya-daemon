@@ -2,8 +2,6 @@
 #define ARGS_H
 
 #include <stdbool.h>
-#include <argp.h>
-#include <string.h>
 
 typedef struct {
     char   *device_id;

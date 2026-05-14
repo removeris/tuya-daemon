@@ -1,11 +1,7 @@
 #ifndef PAYLOAD_H
 #define PAYLOAD_H
 
-#include <stdlib.h>
-#include <time.h>
-
 #include "system_info.h"
-#include "tuyalink_core.h"
 
 #define NET_IF_ENTRY_SIZE 256
 #define NET_IF_SIZE 512

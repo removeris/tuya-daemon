@@ -1,4 +1,5 @@
 #include "file.h"
+
 #include <stdio.h>
 
 int save_log(const char* text) {

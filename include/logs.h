@@ -11,6 +11,6 @@
 
 void logs_init(bool is_daemon);
 void logs_close();
-void open_logs_fd();
+void redirect_stdio_to_null();
 
 #endif

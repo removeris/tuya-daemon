@@ -1,5 +1,16 @@
 #include "system_info.h"
 
+#include <sys/sysinfo.h>
+#include <sys/types.h>
+
+#include <string.h>
+#include <stdio.h>
+#include <unistd.h>
+
+#include <linux/if_link.h>
+#include <ifaddrs.h>
+#include <arpa/inet.h>
+
 int get_sysinfo(system_info_t *system_info) {
     struct sysinfo info;
     if (sysinfo(&info) == FAILED) {

@@ -1,5 +1,15 @@
 #include "daemonize.h"
 
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <signal.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <syslog.h>
+#include "logs.h"
+
 void daemonize(void) {
 
     switch (fork()) {
@@ -28,15 +38,7 @@ void daemonize(void) {
         close(fd);
     }
 
-    open_logs_fd();
-
-    int null_fd = open("/dev/null", O_RDWR);
-    if (null_fd != -1) {
-        dup2(null_fd, STDIN_FILENO);
-        dup2(null_fd, STDOUT_FILENO);
-        dup2(null_fd, STDERR_FILENO);
-        if (null_fd > STDERR_FILENO) close(null_fd);
-    }
+    redirect_stdio_to_null();
 
     syslog(LOG_INFO, "Tuya Daemon started.");
 }

@@ -1,21 +1,11 @@
 #ifndef TUYA_CONNECT_H
 #define TUYA_CONNECT_H
 
-#include <string.h>
-#include <stdlib.h>
-#include <syslog.h>
-
-#include "tuyalink_core.h"
-#include "tuya_error_code.h"
-
-#include "system_info.h"
-#include "tuya_cacert.h"
-#include "payload.h"
-#include "file.h"
-#include "args.h"
-
 #define SEND_DATA_TO_CLOUD "103"
 #define SAVE_DATA_TO_DEVICE "102"
+
+#include "tuyalink_core.h"
+#include "args.h"
 
 void on_connected(tuya_mqtt_context_t *ctx, void *usr_data);
 void on_disconnect(tuya_mqtt_context_t *ctx, void* usr_data);

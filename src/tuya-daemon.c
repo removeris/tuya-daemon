@@ -1,15 +1,14 @@
 #include <stdio.h>
 #include <assert.h>
+#include <time.h>
 
 #include "args.h"
 #include "daemonize.h"
 #include "system_info.h"
 #include "tuya_connect.h"
 #include "logs.h"
-#include <time.h>
 
 #define TIMER_INTERVAL (15 * 100)
-
 
 int main(int argc, char **argv) {
 

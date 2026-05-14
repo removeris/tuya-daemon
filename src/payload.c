@@ -1,5 +1,9 @@
 #include "payload.h"
 
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+
 char *make_payload(system_info_t inf, const net_if_t *net_ifs, float cpu_usage, uint32_t if_count) {
     char net_str[NET_IF_SIZE] = {0};
 

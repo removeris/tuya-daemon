@@ -1,5 +1,17 @@
 #include "tuya_connect.h"
 
+#include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <syslog.h>
+
+#include "tuya_error_code.h"
+
+#include "system_info.h"
+#include "tuya_cacert.h"
+#include "payload.h"
+#include "file.h"
+
 void on_connected(tuya_mqtt_context_t *ctx, void *usr_data) {
     syslog(LOG_INFO, "Connected to Tuya Cloud\n");
 }

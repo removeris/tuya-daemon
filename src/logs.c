@@ -1,6 +1,6 @@
 #include "logs.h"
 
-void open_logs_fd() {
+void redirect_stdio_to_null() {
     int null_fd = open("/dev/null", O_RDWR);
     if (null_fd != -1) {
         dup2(null_fd, STDIN_FILENO);
